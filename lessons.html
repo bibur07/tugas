@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Classroom - Pelajaran</title>
+    <link rel="stylesheet" href="lessons-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="dashboard-header">
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>Smart Classroom</span>
+            </div>
+            <div class="user-info">
+                <div class="user-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="user-details">
+                    <span class="user-name">Ahmad Rahman</span>
+                    <span class="user-role">Siswa Kelas 10</span>
+                </div>
+                <button class="logout-btn" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="lessons-container">
+        <!-- Sidebar Navigation -->
+        <aside class="lessons-sidebar">
+            <div class="sidebar-header">
+                <h3>Pelajaran Matematika</h3>
+                <div class="subject-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 65%"></div>
+                    </div>
+                    <span>15/23 pelajaran selesai</span>
+                </div>
+            </div>
+
+            <div class="lessons-list">
+                <!-- Chapter 1: Aljabar Dasar -->
+                <div class="chapter">
+                    <div class="chapter-header">
+                        <h4>1. Aljabar Dasar</h4>
+                        <span class="chapter-progress">3/3 ✓</span>
+                    </div>
+                    <div class="lesson-items">
+                        <div class="lesson-item completed" data-lesson-id="1">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Pengenalan Variabel dan Konstanta</span>
+                            <span class="lesson-duration">15 min</span>
+                        </div>
+                        <div class="lesson-item completed" data-lesson-id="2">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Operasi Aljabar Dasar</span>
+                            <span class="lesson-duration">20 min</span>
+                        </div>
+                        <div class="lesson-item completed" data-lesson-id="3">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Persamaan Linear Sederhana</span>
+                            <span class="lesson-duration">25 min</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chapter 2: Persamaan Linear -->
+                <div class="chapter">
+                    <div class="chapter-header">
+                        <h4>2. Persamaan Linear</h4>
+                        <span class="chapter-progress">2/4</span>
+                    </div>
+                    <div class="lesson-items">
+                        <div class="lesson-item completed" data-lesson-id="4">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Bentuk Umum Persamaan Linear</span>
+                            <span class="lesson-duration">18 min</span>
+                        </div>
+                        <div class="lesson-item active" data-lesson-id="5">
+                            <i class="fas fa-play-circle"></i>
+                            <span>Sistem Persamaan Linear</span>
+                            <span class="lesson-duration">30 min</span>
+                        </div>
+                        <div class="lesson-item locked" data-lesson-id="6">
+                            <i class="fas fa-lock"></i>
+                            <span>Metode Eliminasi</span>
+                            <span class="lesson-duration">25 min</span>
+                        </div>
+                        <div class="lesson-item locked" data-lesson-id="7">
+                            <i class="fas fa-lock"></i>
+                            <span>Metode Substitusi</span>
+                            <span class="lesson-duration">22 min</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chapter 3: Fungsi -->
+                <div class="chapter">
+                    <div class="chapter-header">
+                        <h4>3. Fungsi</h4>
+                        <span class="chapter-progress">0/5</span>
+                    </div>
+                    <div class="lesson-items">
+                        <div class="lesson-item locked" data-lesson-id="8">
+                            <i class="fas fa-lock"></i>
+                            <span>Pengenalan Fungsi</span>
+                            <span class="lesson-duration">20 min</span>
+                        </div>
+                        <div class="lesson-item locked" data-lesson-id="9">
+                            <i class="fas fa-lock"></i>
+                            <span>Domain dan Range</span>
+                            <span class="lesson-duration">15 min</span>
+                        </div>
+                        <div class="lesson-item locked" data-lesson-id="10">
+                            <i class="fas fa-lock"></i>
+                            <span>Grafik Fungsi Linear</span>
+                            <span class="lesson-duration">28 min</span>
+                        </div>
+                        <div class="lesson-item locked" data-lesson-id="11">
+                            <i class="fas fa-lock"></i>
+                            <span>Fungsi Kuadrat</span>
+                            <span class="lesson-duration">35 min</span>
+                        </div>
+                        <div class="lesson-item locked" data-lesson-id="12">
+                            <i class="fas fa-lock"></i>
+                            <span>Aplikasi Fungsi</span>
+                            <span class="lesson-duration">25 min</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="lesson-content">
+            <!-- Lesson Header -->
+            <div class="lesson-header">
+                <div class="lesson-info">
+                    <h1>Sistem Persamaan Linear</h1>
+                    <div class="lesson-meta">
+                        <span class="lesson-chapter">Chapter 2 • Pelajaran 5</span>
+                        <span class="lesson-duration"><i class="fas fa-clock"></i> 30 menit</span>
+                        <span class="lesson-difficulty">
+                            <i class="fas fa-chart-line"></i> Menengah
+                        </span>
+                    </div>
+                </div>
+                <div class="lesson-actions">
+                    <button class="btn-secondary" id="prevLesson">
+                        <i class="fas fa-chevron-left"></i> Sebelumnya
+                    </button>
+                    <button class="btn-primary" id="nextLesson">
+                        Selanjutnya <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Video Section -->
+            <div class="video-section">
+                <div class="video-container">
+                    <div class="video-placeholder">
+                        <i class="fas fa-play-circle"></i>
+                        <span>Klik untuk memutar video</span>
+                    </div>
+                    <div class="video-controls">
+                        <button class="video-btn" id="playPauseBtn">
+                            <i class="fas fa-play"></i>
+                        </button>
+                        <div class="progress-container">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="videoProgress"></div>
+                            </div>
+                        </div>
+                        <div class="time-display">
+                            <span id="currentTime">0:00</span> / <span id="totalTime">30:00</span>
+                        </div>
+                        <button class="video-btn" id="fullscreenBtn">
+                            <i class="fas fa-expand"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lesson Content -->
+            <div class="lesson-text">
+                <h2>Pengenalan Sistem Persamaan Linear</h2>
+
+                <p>Sistem persamaan linear adalah kumpulan dari dua atau lebih persamaan linear yang memiliki variabel yang sama. Sistem ini dapat memiliki satu solusi, tak hingga solusi, atau tidak memiliki solusi sama sekali.</p>
+
+                <div class="content-highlight">
+                    <h3>🎯 Tujuan Pembelajaran</h3>
+                    <ul>
+                        <li>Memahami konsep sistem persamaan linear</li>
+                        <li>Mampu mengidentifikasi solusi dari sistem persamaan</li>
+                        <li>Menggunakan metode grafik untuk menyelesaikan sistem persamaan</li>
+                    </ul>
+                </div>
+
+                <h3>Contoh Sistem Persamaan Linear</h3>
+                <div class="math-example">
+                    <p>Perhatikan sistem persamaan berikut:</p>
+                    <div class="equation">
+                        x + y = 5<br>
+                        x - y = 1
+                    </div>
+                    <p>Solusi dari sistem ini adalah x = 3 dan y = 2</p>
+                </div>
+
+                <h3>Metode Penyelesaian</h3>
+                <div class="methods-grid">
+                    <div class="method-card">
+                        <div class="method-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h4>Metode Grafik</h4>
+                        <p>Menggambar grafik kedua persamaan dan mencari titik potong</p>
+                    </div>
+                    <div class="method-card">
+                        <div class="method-icon">
+                            <i class="fas fa-exchange-alt"></i>
+                        </div>
+                        <h4>Metode Substitusi</h4>
+                        <p>Mengganti variabel dari satu persamaan ke persamaan lainnya</p>
+                    </div>
+                    <div class="method-card">
+                        <div class="method-icon">
+                            <i class="fas fa-plus-minus"></i>
+                        </div>
+                        <h4>Metode Eliminasi</h4>
+                        <p>Menghilangkan salah satu variabel dengan menjumlahkan atau mengurangkan persamaan</p>
+                    </div>
+                </div>
+
+                <div class="interactive-section">
+                    <h3>🧮 Latihan Interaktif</h3>
+                    <p>Coba selesaikan sistem persamaan berikut:</p>
+                    <div class="exercise">
+                        <div class="equation">
+                            2x + 3y = 7<br>
+                            x - y = 1
+                        </div>
+                        <div class="solution-input">
+                            <label>x = <input type="number" id="xValue" placeholder="?"></label>
+                            <label>y = <input type="number" id="yValue" placeholder="?"></label>
+                            <button class="btn-primary" id="checkSolution">Periksa Jawaban</button>
+                        </div>
+                        <div class="solution-feedback" id="solutionFeedback"></div>
+                    </div>
+                </div>
+
+                <h3>Rangkuman</h3>
+                <div class="summary-box">
+                    <p>Sistem persamaan linear dapat diselesaikan dengan berbagai metode. Pemilihan metode tergantung pada kemudahan dan efisiensi dalam menyelesaikan masalah.</p>
+                    <div class="key-points">
+                        <h4>Poin Penting:</h4>
+                        <ul>
+                            <li>Sistem dengan solusi unik: garis berpotongan</li>
+                            <li>Sistem dengan tak hingga solusi: garis berhimpit</li>
+                            <li>Sistem tanpa solusi: garis sejajar</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lesson Navigation -->
+            <div class="lesson-navigation">
+                <div class="nav-item prev">
+                    <a href="#" id="prevLessonLink">
+                        <i class="fas fa-chevron-left"></i>
+                        <div class="nav-content">
+                            <span class="nav-label">Sebelumnya</span>
+                            <span class="nav-title">Bentuk Umum Persamaan Linear</span>
+                        </div>
+                    </a>
+                </div>
+                <div class="nav-item next">
+                    <a href="#" id="nextLessonLink">
+                        <div class="nav-content">
+                            <span class="nav-label">Selanjutnya</span>
+                            <span class="nav-title">Metode Eliminasi</span>
+                        </div>
+                        <i class="fas fa-chevron-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Progress Update -->
+            <div class="progress-update">
+                <button class="btn-success" id="markComplete">
+                    <i class="fas fa-check"></i> Tandai Selesai
+                </button>
+                <p class="progress-note">Progress Anda akan tersimpan otomatis</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- Navigation Sidebar -->
+    <nav class="sidebar">
+        <div class="sidebar-content">
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="dashboard.html">
+                        <i class="fas fa-home"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item active">
+                    <a href="lessons.html">
+                        <i class="fas fa-book-open"></i>
+                        <span>Pelajaran</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="assignments.html">
+                        <i class="fas fa-clipboard-list"></i>
+                        <span>Tugas</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="quiz.html">
+                        <i class="fas fa-brain"></i>
+                        <span>Kuis</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="forum.html">
+                        <i class="fas fa-comments"></i>
+                        <span>Forum</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="resources.html">
+                        <i class="fas fa-folder-open"></i>
+                        <span>Pustaka</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="analytics.html">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Analitik</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <div class="user-status">
+                    <div class="status-indicator online"></div>
+                    <span>Online</span>
+                </div>
+                <button class="help-btn">
+                    <i class="fas fa-question-circle"></i>
+                    <span>Bantuan</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <script src="lessons-script.js"></script>
+</body>
+</html>

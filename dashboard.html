@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Classroom - Dashboard</title>
+    <link rel="stylesheet" href="dashboard-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="dashboard-header">
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>Smart Classroom</span>
+            </div>
+            <div class="user-info">
+                <div class="user-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="user-details">
+                    <span class="user-name">Ahmad Rahman</span>
+                    <span class="user-role">Siswa Kelas 10</span>
+                </div>
+                <button class="logout-btn" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Dashboard -->
+    <main class="dashboard-main">
+        <!-- Welcome Section -->
+        <section class="welcome-section">
+            <div class="welcome-content">
+                <h1>Selamat Datang, Ahmad! 👋</h1>
+                <p>Mari lanjutkan perjalanan belajar Anda hari ini</p>
+                <div class="quick-stats">
+                    <div class="stat-item">
+                        <i class="fas fa-book-open"></i>
+                        <span>5 Pelajaran</span>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-clipboard-check"></i>
+                        <span>3 Tugas</span>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-trophy"></i>
+                        <span>85% Rata-rata</span>
+                    </div>
+                </div>
+            </div>
+            <div class="welcome-image">
+                <img src="https://via.placeholder.com/400x300/667eea/ffffff?text=Learning+Illustration" alt="Learning">
+            </div>
+        </section>
+
+        <!-- Quick Actions -->
+        <section class="quick-actions">
+            <h2>Akses Cepat</h2>
+            <div class="actions-grid">
+                <a href="lessons.html" class="action-card">
+                    <div class="action-icon">
+                        <i class="fas fa-play-circle"></i>
+                    </div>
+                    <div class="action-content">
+                        <h3>Lanjut Belajar</h3>
+                        <p>Materi Matematika - Aljabar</p>
+                        <span class="progress-bar">
+                            <span class="progress-fill" style="width: 65%"></span>
+                        </span>
+                        <small>65% selesai</small>
+                    </div>
+                </a>
+
+                <a href="assignments.html" class="action-card">
+                    <div class="action-icon">
+                        <i class="fas fa-clipboard-list"></i>
+                    </div>
+                    <div class="action-content">
+                        <h3>Tugas Terbaru</h3>
+                        <p>Soal Cerita Aljabar</p>
+                        <span class="deadline">Deadline: 2 hari lagi</span>
+                    </div>
+                </a>
+
+                <a href="quiz.html" class="action-card">
+                    <div class="action-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <div class="action-content">
+                        <h3>Kuis Praktis</h3>
+                        <p>Uji pemahaman Anda</p>
+                        <small>10 soal • 15 menit</small>
+                    </div>
+                </a>
+
+                <a href="resources.html" class="action-card">
+                    <div class="action-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <div class="action-content">
+                        <h3>Pustaka</h3>
+                        <p>Materi tambahan & referensi</p>
+                        <small>50+ dokumen</small>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- Recent Activity -->
+        <section class="recent-activity">
+            <h2>Aktivitas Terbaru</h2>
+            <div class="activity-list">
+                <div class="activity-item">
+                    <div class="activity-icon completed">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <div class="activity-content">
+                        <h4>Menyelesaikan Kuis Matematika</h4>
+                        <p>Nilai: 75/100 • 2 hari yang lalu</p>
+                    </div>
+                </div>
+
+                <div class="activity-item">
+                    <div class="activity-icon in-progress">
+                        <i class="fas fa-play"></i>
+                    </div>
+                    <div class="activity-content">
+                        <h4>Melanjutkan Pelajaran Aljabar</h4>
+                        <p>Video: Persamaan Linear • 45 menit tersisa</p>
+                    </div>
+                </div>
+
+                <div class="activity-item">
+                    <div class="activity-icon pending">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="activity-content">
+                        <h4>Tugas Soal Cerita</h4>
+                        <p>Deadline: 15 November 2024</p>
+                    </div>
+                </div>
+
+                <div class="activity-item">
+                    <div class="activity-icon completed">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <div class="activity-content">
+                        <h4>Forum Diskusi Matematika</h4>
+                        <p>3 balasan baru • Kemarin</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Progress Overview -->
+        <section class="progress-overview">
+            <h2>Progress Pembelajaran</h2>
+            <div class="progress-grid">
+                <div class="progress-card">
+                    <div class="progress-header">
+                        <h3>Matematika</h3>
+                        <span class="progress-percentage">78%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 78%"></div>
+                    </div>
+                    <div class="progress-details">
+                        <span>15/19 pelajaran selesai</span>
+                    </div>
+                </div>
+
+                <div class="progress-card">
+                    <div class="progress-header">
+                        <h3>Fisika</h3>
+                        <span class="progress-percentage">45%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 45%"></div>
+                    </div>
+                    <div class="progress-details">
+                        <span>9/20 pelajaran selesai</span>
+                    </div>
+                </div>
+
+                <div class="progress-card">
+                    <div class="progress-header">
+                        <h3>Kimia</h3>
+                        <span class="progress-percentage">92%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 92%"></div>
+                    </div>
+                    <div class="progress-details">
+                        <span>23/25 pelajaran selesai</span>
+                    </div>
+                </div>
+
+                <div class="progress-card">
+                    <div class="progress-header">
+                        <h3>Bahasa Indonesia</h3>
+                        <span class="progress-percentage">60%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 60%"></div>
+                    </div>
+                    <div class="progress-details">
+                        <span>12/20 pelajaran selesai</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Upcoming Schedule -->
+        <section class="upcoming-schedule">
+            <h2>Jadwal Mendatang</h2>
+            <div class="schedule-list">
+                <div class="schedule-item">
+                    <div class="schedule-time">
+                        <span class="time">08:00</span>
+                        <span class="date">Hari Ini</span>
+                    </div>
+                    <div class="schedule-content">
+                        <h4>Kuis Fisika - Gerak dan Gaya</h4>
+                        <p>Waktu: 45 menit • 20 soal</p>
+                    </div>
+                    <a href="quiz.html" class="schedule-action">Mulai</a>
+                </div>
+
+                <div class="schedule-item">
+                    <div class="schedule-time">
+                        <span class="time">14:00</span>
+                        <span class="date">Besok</span>
+                    </div>
+                    <div class="schedule-content">
+                        <h4>Deadline Tugas Matematika</h4>
+                        <p>Soal Cerita Aljabar - Upload ke sistem</p>
+                    </div>
+                    <a href="assignments.html" class="schedule-action">Lihat</a>
+                </div>
+
+                <div class="schedule-item">
+                    <div class="schedule-time">
+                        <span class="time">10:00</span>
+                        <span class="date">Jumat</span>
+                    </div>
+                    <div class="schedule-content">
+                        <h4>Live Session Kimia</h4>
+                        <p>Pembahasan Reaksi Redoks</p>
+                    </div>
+                    <a href="#" class="schedule-action">Join</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Navigation Sidebar -->
+    <nav class="sidebar">
+        <div class="sidebar-content">
+            <ul class="nav-menu">
+                <li class="nav-item active">
+                    <a href="dashboard.html">
+                        <i class="fas fa-home"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="lessons.html">
+                        <i class="fas fa-book-open"></i>
+                        <span>Pelajaran</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="assignments.html">
+                        <i class="fas fa-clipboard-list"></i>
+                        <span>Tugas</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="quiz.html">
+                        <i class="fas fa-brain"></i>
+                        <span>Kuis</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="forum.html">
+                        <i class="fas fa-comments"></i>
+                        <span>Forum</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="resources.html">
+                        <i class="fas fa-folder-open"></i>
+                        <span>Pustaka</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="analytics.html">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Analitik</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <div class="user-status">
+                    <div class="status-indicator online"></div>
+                    <span>Online</span>
+                </div>
+                <button class="help-btn">
+                    <i class="fas fa-question-circle"></i>
+                    <span>Bantuan</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <script src="dashboard-script.js"></script>
+</body>
+</html>

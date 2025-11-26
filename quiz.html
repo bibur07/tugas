@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Classroom - Kuis Online</title>
+    <link rel="stylesheet" href="quiz-styles.css">
+</head>
+<body>
+    <!-- Header Kuis -->
+    <header class="quiz-header">
+        <div class="quiz-info">
+            <h1 class="quiz-title">Kuis: Matematika - Aljabar</h1>
+            <div class="quiz-meta">
+                <span class="subject">Mata Pelajaran: Matematika</span>
+                <span class="difficulty">Level: Medium</span>
+            </div>
+        </div>
+        <div class="quiz-controls">
+            <div class="timer-container">
+                <span class="timer-label">Sisa Waktu:</span>
+                <span class="timer" id="timer">10:00</span>
+            </div>
+            <button class="btn-submit" id="submitBtn">Submit Kuis</button>
+            <button class="btn-exit" id="exitBtn">Keluar</button>
+        </div>
+    </header>
+
+    <div class="quiz-container">
+        <!-- Navigasi Soal -->
+        <aside class="question-navigation">
+            <h3>Navigasi Soal</h3>
+            <div class="question-grid" id="questionGrid">
+                <!-- Akan diisi dengan JavaScript -->
+            </div>
+            <div class="legend">
+                <div class="legend-item">
+                    <span class="status-indicator unanswered"></span>
+                    <span>Belum Dijawab</span>
+                </div>
+                <div class="legend-item">
+                    <span class="status-indicator answered"></span>
+                    <span>Sudah Dijawab</span>
+                </div>
+                <div class="legend-item">
+                    <span class="status-indicator flagged"></span>
+                    <span>Ragu-ragu</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Area Soal -->
+        <main class="question-area">
+            <div class="question-container" id="questionContainer">
+                <!-- Soal akan dimuat di sini -->
+            </div>
+
+            <!-- Kontrol Soal -->
+            <div class="question-controls">
+                <button class="btn-prev" id="prevBtn" disabled>← Sebelumnya</button>
+                <button class="btn-flag" id="flagBtn">🚩 Tandai Ragu</button>
+                <button class="btn-next" id="nextBtn">Selanjutnya →</button>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal Konfirmasi Submit -->
+    <div class="modal" id="submitModal">
+        <div class="modal-content">
+            <h3>Konfirmasi Submit</h3>
+            <p>Apakah Anda yakin ingin mengumpulkan kuis ini?</p>
+            <div class="modal-stats">
+                <span id="answeredCount">0</span> dari <span id="totalQuestions">0</span> soal telah dijawab
+            </div>
+            <div class="modal-actions">
+                <button class="btn-cancel" id="cancelSubmit">Batal</button>
+                <button class="btn-confirm" id="confirmSubmit">Ya, Kumpulkan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Halaman Hasil -->
+    <div class="result-page" id="resultPage" style="display: none;">
+        <div class="result-container">
+            <h2>Hasil Kuis</h2>
+            <div class="score-display">
+                <div class="score-circle">
+                    <span class="score-value" id="scoreValue">0</span>
+                    <span class="score-max">/100</span>
+                </div>
+            </div>
+            <div class="result-stats">
+                <div class="stat-item">
+                    <span class="stat-label">Benar:</span>
+                    <span class="stat-value" id="correctCount">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Salah:</span>
+                    <span class="stat-value" id="wrongCount">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Waktu Pengerjaan:</span>
+                    <span class="stat-value" id="timeSpent">0 menit</span>
+                </div>
+            </div>
+            
+            <!-- Rekomendasi AI -->
+            <div class="ai-recommendation">
+                <h3>🤖 Rekomendasi AI</h3>
+                <div class="recommendation-content" id="aiRecommendation">
+                    <!-- Akan diisi dengan rekomendasi AI -->
+                </div>
+            </div>
+
+            <!-- Review Jawaban -->
+            <div class="answer-review">
+                <h3>Review Jawaban</h3>
+                <div class="review-content" id="reviewContent">
+                    <!-- Akan diisi dengan review jawaban -->
+                </div>
+            </div>
+
+            <div class="result-actions">
+                <button class="btn-retry">Ulangi Kuis</button>
+                <button class="btn-dashboard">Kembali ke Dashboard</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="quiz-data.js"></script>
+    <script src="quiz-script.js"></script>
+</body>
+</html>

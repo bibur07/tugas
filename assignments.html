@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Classroom - Tugas</title>
+    <link rel="stylesheet" href="assignments-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="dashboard-header">
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>Smart Classroom</span>
+            </div>
+            <div class="user-info">
+                <div class="user-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="user-details">
+                    <span class="user-name">Ahmad Rahman</span>
+                    <span class="user-role">Siswa Kelas 10</span>
+                </div>
+                <button class="logout-btn" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="assignments-container">
+        <!-- Sidebar Filters -->
+        <aside class="assignments-sidebar">
+            <div class="sidebar-section">
+                <h3>Filter Tugas</h3>
+                <div class="filter-group">
+                    <label>Status:</label>
+                    <select id="statusFilter">
+                        <option value="all">Semua</option>
+                        <option value="pending">Belum Dikerjakan</option>
+                        <option value="submitted">Sudah Dikumpulkan</option>
+                        <option value="graded">Sudah Dinilai</option>
+                        <option value="overdue">Terlambat</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label>Mata Pelajaran:</label>
+                    <select id="subjectFilter">
+                        <option value="all">Semua</option>
+                        <option value="matematika">Matematika</option>
+                        <option value="fisika">Fisika</option>
+                        <option value="kimia">Kimia</option>
+                        <option value="bahasa">Bahasa Indonesia</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label>Urutkan:</label>
+                    <select id="sortFilter">
+                        <option value="deadline">Deadline</option>
+                        <option value="subject">Mata Pelajaran</option>
+                        <option value="title">Judul</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h3>Ringkasan</h3>
+                <div class="summary-stats">
+                    <div class="stat-item">
+                        <span class="stat-number" id="totalAssignments">0</span>
+                        <span class="stat-label">Total Tugas</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="pendingAssignments">0</span>
+                        <span class="stat-label">Belum Dikerjakan</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="submittedAssignments">0</span>
+                        <span class="stat-label">Sudah Dikumpulkan</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="gradedAssignments">0</span>
+                        <span class="stat-label">Sudah Dinilai</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h3>Deadline Mendatang</h3>
+                <div class="upcoming-deadlines" id="upcomingDeadlines">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="assignments-main">
+            <!-- Header -->
+            <div class="assignments-header">
+                <div class="header-info">
+                    <h1>Tugas & Penugasan</h1>
+                    <p>Kelola dan kumpulkan tugas Anda dengan mudah</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn-secondary" id="refreshBtn">
+                        <i class="fas fa-sync-alt"></i> Refresh
+                    </button>
+                </div>
+            </div>
+
+            <!-- Assignments List -->
+            <div class="assignments-list" id="assignmentsList">
+                <!-- Assignment 1: Soal Cerita Aljabar -->
+                <div class="assignment-card" data-id="1" data-status="pending" data-subject="matematika" data-deadline="2024-11-15">
+                    <div class="assignment-header">
+                        <div class="assignment-info">
+                            <h3>Soal Cerita Aljabar</h3>
+                            <div class="assignment-meta">
+                                <span class="subject-tag matematika">Matematika</span>
+                                <span class="assignment-type">Essay</span>
+                                <span class="deadline upcoming">
+                                    <i class="fas fa-clock"></i> Deadline: 15 Nov 2024
+                                </span>
+                            </div>
+                        </div>
+                        <div class="assignment-status">
+                            <span class="status-badge pending">Belum Dikerjakan</span>
+                        </div>
+                    </div>
+
+                    <div class="assignment-content">
+                        <p>Penyelesaian masalah aljabar dalam bentuk soal cerita. Terapkan konsep persamaan linear dan sistem persamaan untuk menyelesaikan masalah dunia nyata.</p>
+
+                        <div class="assignment-details">
+                            <div class="detail-item">
+                                <i class="fas fa-file-alt"></i>
+                                <span>5 soal cerita</span>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-star"></i>
+                                <span>Bobot: 25%</span>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-user-check"></i>
+                                <span>Dinilai oleh: Bu Siti</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="assignment-actions">
+                        <button class="btn-primary view-assignment" data-id="1">
+                            <i class="fas fa-eye"></i> Lihat Detail
+                        </button>
+                        <button class="btn-success submit-assignment" data-id="1">
+                            <i class="fas fa-upload"></i> Kumpulkan Tugas
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Assignment 2: Eksperimen Fisika -->
+                <div class="assignment-card" data-id="2" data-status="submitted" data-subject="fisika" data-deadline="2024-11-12">
+                    <div class="assignment-header">
+                        <div class="assignment-info">
+                            <h3>Laporan Eksperimen Gerak dan Gaya</h3>
+                            <div class="assignment-meta">
+                                <span class="subject-tag fisika">Fisika</span>
+                                <span class="assignment-type">Laporan</span>
+                                <span class="deadline past">
+                                    <i class="fas fa-clock"></i> Deadline: 12 Nov 2024
+                                </span>
+                            </div>
+                        </div>
+                        <div class="assignment-status">
+                            <span class="status-badge submitted">Sudah Dikumpulkan</span>
+                        </div>
+                    </div>
+
+                    <div class="assignment-content">
+                        <p>Buatlah laporan lengkap eksperimen tentang gerak dan gaya. Sertakan data pengukuran, analisis, dan kesimpulan.</p>
+
+                        <div class="assignment-details">
+                            <div class="detail-item">
+                                <i class="fas fa-file-pdf"></i>
+                                <span>Laporan 5-7 halaman</span>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-star"></i>
+                                <span>Bobot: 30%</span>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-user-check"></i>
+                                <span>Dinilai oleh: Pak Budi</span>
+                            </div>
+                        </div>
+
+                        <div class="submission-info">
+                            <div class="submission-status">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Dikumpulkan pada: 10 Nov 2024, 14:30</span>
+                            </div>
+                            <div class="submission-files">
+                                <span>File: laporan_fisika_ahmad.pdf (2.3 MB)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="assignment-actions">
+                        <button class="btn-primary view-assignment" data-id="2">
+                            <i class="fas fa-eye"></i> Lihat Detail
+                        </button>
+                        <button class="btn-secondary resubmit-assignment" data-id="2">
+                            <i class="fas fa-redo"></i> Kumpulkan Ulang
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Assignment 3: Presentasi Kimia -->
+                <div class="assignment-card" data-id="3" data-status="graded" data-subject="kimia" data-deadline="2024-11-08">
+                    <div class="assignment-header">
+                        <div class="assignment-info">
+                            <h3>Presentasi Reaksi Redoks</h3>
+                            <div class="assignment-meta">
+                                <span class="subject-tag kimia">Kimia</span>
+                                <span class="assignment-type">Presentasi</span>
+                                <span class="deadline past">
+                                    <i class="fas fa-clock"></i> Deadline: 8 Nov 2024
+                                </span>
+                            </div>
+                        </div>
+                        <div class="assignment-status">
+                            <span class="status-badge graded">Sudah Dinilai</span>
+                        </div>
+                    </div>
+
+                    <div class="assignment-content">
+                        <p>Buatlah presentasi tentang reaksi redoks dalam kehidupan sehari-hari. Gunakan media visual dan contoh praktis.</p>
+
+                        <div class="assignment-details">
+                            <div class="detail-item">
+                                <i class="fas fa-presentation"></i>
+                                <span>Presentasi 10-15 slide</span>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-star"></i>
+                                <span>Bobot: 20%</span>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-user-check"></i>
+                                <span>Dinilai oleh: Bu Maya</span>
+                            </div>
+                        </div>
+
+                        <div class="grading-info">
+                            <div class="grade-display">
+                                <div class="grade-circle">
+                                    <span class="grade-value">85</span>
+                                    <span class="grade-max">/100</span>
+                                </div>
+                                <div class="grade-feedback">
+                                    <h4>Nilai: A</h4>
+                                    <p>Presentasi sangat baik! Penjelasan konsep redoks jelas dan contoh yang diberikan sangat relevan.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="assignment-actions">
+                        <button class="btn-primary view-assignment" data-id="3">
+                            <i class="fas fa-eye"></i> Lihat Detail
+                        </button>
+                        <button class="btn-info view-feedback" data-id="3">
+                            <i class="fas fa-comment"></i> Lihat Feedback
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Assignment 4: Tugas Bahasa -->
+                <div class="assignment-card" data-id="4" data-status="overdue" data-subject="bahasa" data-deadline="2024-11-05">
+                    <div class="assignment-header">
+                        <div class="assignment-info">
+                            <h3>Analisis Puisi</h3>
+                            <div class="assignment-meta">
+                                <span class="subject-tag bahasa">Bahasa Indonesia</span>
+                                <span class="assignment-type">Analisis</span>
+                                <span class="deadline overdue">
+                                    <i class="fas fa-exclamation-triangle"></i> Deadline: 5 Nov 2024 (Terlambat)
+                                </span>
+                            </div>
+                        </div>
+                        <div class="assignment-status">
+                            <span class="status-badge overdue">Terlambat</span>
+                        </div>
+                    </div>
+
+                    <div class="assignment-content">
+                        <p>Lakukan analisis struktur dan makna puisi "Aku" karya Chairil Anwar. Sertakan unsur intrinsik dan ekstrinsik.</p>
+
+                        <div class="assignment-details">
+                            <div class="detail-item">
+                                <i class="fas fa-book"></i>
+                                <span>Analisis 3-4 halaman</span>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-star"></i>
+                                <span>Bobot: 15%</span>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-user-check"></i>
+                                <span>Dinilai oleh: Bu Rina</span>
+                            </div>
+                        </div>
+
+                        <div class="overdue-notice">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <span>Tugas ini sudah melewati deadline. Pengumpulan akan dikenakan penalti nilai.</span>
+                        </div>
+                    </div>
+
+                    <div class="assignment-actions">
+                        <button class="btn-primary view-assignment" data-id="4">
+                            <i class="fas fa-eye"></i> Lihat Detail
+                        </button>
+                        <button class="btn-warning submit-assignment" data-id="4">
+                            <i class="fas fa-upload"></i> Kumpulkan (Terlambat)
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Empty State -->
+            <div class="empty-state" id="emptyState" style="display: none;">
+                <div class="empty-icon">
+                    <i class="fas fa-clipboard-list"></i>
+                </div>
+                <h3>Tidak ada tugas</h3>
+                <p>Tidak ada tugas yang sesuai dengan filter yang dipilih.</p>
+                <button class="btn-primary" id="clearFilters">Hapus Filter</button>
+            </div>
+        </main>
+    </div>
+
+    <!-- Assignment Detail Modal -->
+    <div class="modal" id="assignmentModal">
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h2 id="modalTitle">Detail Tugas</h2>
+                <button class="modal-close" id="modalClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Assignment details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Submission Modal -->
+    <div class="modal" id="submissionModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Kumpulkan Tugas</h2>
+                <button class="modal-close" id="submissionModalClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="submissionForm" enctype="multipart/form-data">
+                    <div class="form-group">
+                        <label for="submissionFile">Pilih File:</label>
+                        <input type="file" id="submissionFile" name="submissionFile" accept=".pdf,.doc,.docx,.ppt,.pptx,.zip" required>
+                        <small>Format yang didukung: PDF, DOC, DOCX, PPT, PPTX, ZIP. Maksimal 10MB.</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="submissionNotes">Catatan (Opsional):</label>
+                        <textarea id="submissionNotes" name="submissionNotes" rows="4" placeholder="Tambahkan catatan untuk guru..."></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" id="cancelSubmission">Batal</button>
+                        <button type="submit" class="btn-success" id="submitAssignmentBtn">
+                            <i class="fas fa-upload"></i> Kumpulkan Tugas
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Sidebar -->
+    <nav class="sidebar">
+        <div class="sidebar-content">
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="dashboard.html">
+                        <i class="fas fa-home"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="lessons.html">
+                        <i class="fas fa-book-open"></i>
+                        <span>Pelajaran</span>
+                    </a>
+                </li>
+                <li class="nav-item active">
+                    <a href="assignments.html">
+                        <i class="fas fa-clipboard-list"></i>
+                        <span>Tugas</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="quiz.html">
+                        <i class="fas fa-brain"></i>
+                        <span>Kuis</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="forum.html">
+                        <i class="fas fa-comments"></i>
+                        <span>Forum</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="resources.html">
+                        <i class="fas fa-folder-open"></i>
+                        <span>Pustaka</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="analytics.html">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Analitik</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <div class="user-status">
+                    <div class="status-indicator online"></div>
+                    <span>Online</span>
+                </div>
+                <button class="help-btn">
+                    <i class="fas fa-question-circle"></i>
+                    <span>Bantuan</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <script src="assignments-script.js"></script>
+</body>
+</html>
